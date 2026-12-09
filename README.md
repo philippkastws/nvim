@@ -25,6 +25,20 @@ git clone https://github.com/philippkastws/nvim.git ~/.config/nvim
 
 First run will install plugins, needs a restart after that.
 
+### Squiggly underlines inside tmux
+
+Errors and warnings get a squiggly underline, red for errors and orange for warnings (set in `init.vim`). Directly in iTerm 2 this works without further setup.
+
+Inside tmux on a Mac it needs this one time step. The `tmux-256color` terminfo entry of the system does not tell Neovim that underline styles are supported, so Neovim falls back to a plain underline without color.
+
+```
+infocmp -x tmux-256color > /tmp/tmux-256color.ti
+printf '\tSmulx=\\E[4:%%p1%%dm,\n' >> /tmp/tmux-256color.ti
+tic -x -o ~/.terminfo /tmp/tmux-256color.ti
+```
+
+This puts a private copy of the entry with the underline style capability into `~/.terminfo`, where Neovim looks first. It takes effect for Neovim sessions started afterwards. Nothing else is changed, and deleting the `tmux-256color` file under `~/.terminfo` undoes it.
+
 ## Nice fonts
 
 Best with a nerd font (and make sure you use them in terminal, e. g. iTerm 2):

@@ -82,6 +82,14 @@ hi markdownH1 guifg=LightBlue gui=bold
 highlight! link @lsp.type.function.typescriptreact Blue
 highlight! link @lsp.typemod.function.readonly.typescriptreact Blue
 
+" Errors/warnings: squiggly (undercurl) line under the affected code, colored by severity,
+" and keep the code's normal text color. (everforest colors the whole marked text instead.)
+" Squiggle colours: reddish for errors, orangish for warnings.
+hi DiagnosticUnderlineError  guifg=NONE ctermfg=NONE gui=undercurl cterm=undercurl guisp=#f85552
+hi DiagnosticUnderlineWarn   guifg=NONE ctermfg=NONE gui=undercurl cterm=undercurl guisp=#ff9e64
+hi DiagnosticUnderlineInfo   guifg=NONE ctermfg=NONE
+hi DiagnosticUnderlineHint   guifg=NONE ctermfg=NONE
+
 " hi DiffAdd      gui=none    guifg=NONE          guibg=#bada9f
 " hi DiffChange   gui=none    guifg=NONE          guibg=#00ff00
 " hi DiffDelete   gui=bold    guifg=#ff8080       guibg=#ffb0b0
