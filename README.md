@@ -36,32 +36,21 @@ Optional tools used by mappings or plugins:
 
 ## Installation
 
-Clone the repository:
+Clone the repository into Neovim's config directory:
 
 ```sh
-git clone https://github.com/philippkastws/kickstart.nvim.git \
-  ~/.config/kickstart-new-hope.nvim
+git clone https://github.com/philippkastws/nvim.git ~/.config/nvim
 ```
 
-Start Neovim with this configuration:
+Start Neovim normally:
 
 ```sh
-NVIM_APPNAME=kickstart-new-hope.nvim nvim
-```
-
-An optional shell alias is:
-
-```sh
-alias nvim-kickstart='NVIM_APPNAME=kickstart-new-hope.nvim nvim'
+nvim
 ```
 
 The first startup installs plugins with `vim.pack`, installs configured Mason
 tools, and downloads the Treesitter parsers. Run `:checkhealth` if anything is
 missing.
-
-To use this as the default configuration instead, clone it into
-`~/.config/nvim` after backing up any existing configuration and omit
-`NVIM_APPNAME`.
 
 ## Keybindings
 
