@@ -25,7 +25,9 @@ Required:
 - Git, Make, unzip, and a C compiler
 - [ripgrep](https://github.com/BurntSushi/ripgrep)
 - [fd](https://github.com/sharkdp/fd)
-- [Tree-sitter CLI](https://github.com/tree-sitter/tree-sitter)
+- [Tree-sitter CLI](https://github.com/tree-sitter/tree-sitter) 0.26.1 or newer,
+  installed with a package manager (for example `brew install tree-sitter-cli`);
+  the npm package is not supported
 - Node.js and npm for the TypeScript and CSS language servers
 
 Optional tools used by mappings or plugins:

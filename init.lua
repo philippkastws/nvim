@@ -715,6 +715,16 @@ do
   -- NOTE: You can also specify a branch or a specific commit
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
+  -- The `main` branch generates and compiles parsers with the `tree-sitter` CLI (plus `tar`,
+  -- `curl` and a C compiler). When it is missing, installation fails quietly in the
+  -- nvim-treesitter log, so surface that up front instead. See `:checkhealth nvim-treesitter`.
+  if vim.fn.executable 'tree-sitter' ~= 1 then
+    vim.notify(
+      'Tree-sitter CLI not found: parsers will NOT install.\nInstall it (>= 0.26.1) via your package manager, e.g. `brew install tree-sitter-cli`, then restart.',
+      vim.log.levels.WARN
+    )
+  end
+
   -- Ensure basic parsers are installed
   local parsers = {
     'bash',
